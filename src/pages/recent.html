@@ -1,0 +1,95 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Session Records</title>
+    <link rel="stylesheet" href="../styles/main.css">
+  </head>
+  <body class="recent-container">
+    <h1 class="recent-title">Записи сессии</h1>
+    
+    <div class="recent-controls">
+      <label data-i18n="select_session">Select session</label>
+      <div class="session-controls-group">
+        <select id="sessionSelect" class="form-control"></select>
+        <button id="btnDeleteSession" class="btn btn-danger" data-i18n="btn_delete_session">Удалить сессию</button>
+      </div>
+    </div>
+    
+    <div class="session-filter-container">
+      <div id="sessionInfo" class="session-info"></div>
+      
+      <div class="filters-section" id="filtersSection" style="display: none;">
+        <div class="search-group">
+          <label class="search-label" data-i18n="search_label">Поиск:</label>
+          <div class="search-input-container">
+            <input type="text" id="searchInput" class="search-input" data-i18n-placeholder="search_placeholder" placeholder="Поиск по заголовку...">
+            <button id="btnClearSearch" class="btn-clear-search" data-i18n-title="search_clear" title="Очистить поиск">×</button>
+          </div>
+        </div>
+        
+        <div class="filter-group">
+          <label class="filter-label">Тип:</label>
+          <div id="typeFilters" class="filter-chips"></div>
+        </div>
+        
+        <div class="filter-group">
+          <label class="filter-label">Теги:</label>
+          <div id="tagFilters" class="filter-chips"></div>
+        </div>
+        
+        <div class="filter-group">
+          <label class="filter-label">Дата:</label>
+          <div class="date-filter-container">
+            <input type="date" id="dateFrom" class="date-input" placeholder="От">
+            <span class="date-separator">—</span>
+            <input type="date" id="dateTo" class="date-input" placeholder="До">
+            <button id="btnClearDate" class="btn-clear-date" title="Очистить дату">×</button>
+          </div>
+        </div>
+        
+        <div class="filter-actions">
+          <button id="btnResetFilters" class="btn btn-secondary">Сбросить</button>
+          <span id="filterCount" class="filter-count"></span>
+        </div>
+      </div>
+    </div>
+    
+    <div id="msg" class="message"></div>
+    
+    <div id="list" class="records-list">
+      <!-- Records will be loaded here -->
+    </div>
+    
+    <div class="pagination-container" id="paginationContainer" style="display: none;">
+      <div class="pagination-info">
+        <label class="pagination-label">Записей на странице:</label>
+        <select id="pageSize" class="pagination-select">
+          <option value="5">5</option>
+          <option value="10" selected>10</option>
+          <option value="20">20</option>
+          <option value="50">50</option>
+        </select>
+      </div>
+      
+      <div class="pagination-controls">
+        <button id="btnFirstPage" class="btn-pagination" data-i18n-title="pagination_first_page" title="Первая страница">«</button>
+        <button id="btnPrevPage" class="btn-pagination" data-i18n-title="pagination_prev_page" title="Предыдущая">‹</button>
+        <span id="pageInfo" class="page-info">Страница 1 из 1</span>
+        <button id="btnNextPage" class="btn-pagination" data-i18n-title="pagination_next_page" title="Следующая">›</button>
+        <button id="btnLastPage" class="btn-pagination" data-i18n-title="pagination_last_page" title="Последняя страница">»</button>
+      </div>
+
+      <div class="pagination-summary">
+        <span id="recordsInfo" class="records-info">Показано: 1-10 из 10</span>
+      </div>
+    </div>
+    
+    <div id="detailView" class="detail-view" style="display: none;">
+      <!-- Detail view will be loaded here -->
+    </div>
+
+    <script type="module" src="../components/recent/RecentApp.js"></script>
+  </body>
+</html>

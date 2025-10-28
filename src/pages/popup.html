@@ -1,0 +1,90 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Exploratory Testing</title>
+    <link rel="stylesheet" href="../styles/main.css">
+  </head>
+  <body class="popup-container">
+    <h1 class="popup-header">
+      <span class="popup-title">Exploratory Testing</span>
+      <div class="popup-menu">
+        <button id="btnMenu" aria-haspopup="true" aria-expanded="false" title="More" class="popup-menu-btn">…</button>
+        <div id="menu" class="popup-menu-dropdown">
+          <button class="menu-item" data-action="recent">Записи сессии</button>
+          <button class="menu-item" data-action="report">Статистика</button>
+          <button class="menu-item" data-action="options">Настройки</button>
+        </div>
+      </div>
+    </h1>
+    
+    <div id="session" class="session-card">
+      <div class="session-select-group">
+        <label for="sessionSelect" class="session-label" data-i18n="select_session">Выбрать сессию</label>
+        <select id="sessionSelect" class="form-control" disabled>
+          <option value="" data-i18n="select_session">-- Select session --</option>
+        </select>
+      </div>
+      
+      <div class="actions">
+        <button id="btnCreateSession" class="btn btn-primary" data-i18n="btn_create_session">Создать сессию</button>
+        <button id="btnCloseSession" class="btn" data-i18n="btn_close" style="display:none;">Закрыть</button>
+        <span id="sessionTitle" class="session-status" data-i18n="no_active_session">Нет активной сессии</span>
+        <span id="activeSessionTitle" class="session-status active" style="display:none;"></span>
+      </div>
+    </div>
+
+    <div class="form-row mb-md">
+      <div class="form-group form-group-small">
+        <label for="type">Тип записи</label>
+        <select id="type" class="form-control">
+          <option value="bug">Bug</option>
+          <option value="note">Note</option>
+          <option value="idea">Idea</option>
+          <option value="question">Question</option>
+        </select>
+      </div>
+      
+      <div class="form-group form-group-large">
+        <label for="title">Заголовок</label>
+        <input id="title" type="text" placeholder="Кратко опишите" class="form-control" />
+      </div>
+    </div>
+    
+    <div class="form-group mb-md">
+      <label for="tags">Теги</label>
+      <div id="tags" class="tags"></div>
+    </div>
+    
+    <div class="form-group mb-md">
+      <label for="description">Описание</label>
+      <textarea id="description" rows="3" placeholder="Детали (опционально)" class="form-control"></textarea>
+    </div>
+    
+    <div class="form-group mb-md">
+      <label for="screenshot">Скриншот (перетащите файл или выберите)</label>
+      <div id="dropzone" class="dropzone">
+        <div class="text" data-i18n="drag_drop_text">
+          Перетащите файлы сюда или нажмите, чтобы выбрать. Можно вставить из буфера (Ctrl+V). Поддерживается несколько изображений.
+        </div>
+        <button id="btnPick" type="button" class="btn">Выбрать</button>
+        <input id="screenshot" type="file" accept="image/*" multiple style="display:none;" />
+      </div>
+      <div id="previews" class="previews-grid mt-sm"></div>
+    </div>
+    
+    <div class="form-group mb-md">
+      <label for="url">URL</label>
+      <input id="url" type="text" class="form-control" />
+    </div>
+    
+    <div class="actions mb-lg">
+      <button id="btnAdd" class="btn btn-primary">Добавить запись</button>
+    </div>
+    
+    <div id="msg" class="muted mt-sm mb-lg"></div>
+
+    <script type="module" src="../components/popup/PopupApp.js"></script>
+  </body>
+</html>

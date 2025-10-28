@@ -1,0 +1,69 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Exploratory Testing - Report</title>
+    <link rel="stylesheet" href="../styles/main.css">
+  </head>
+  <body class="report-container">
+    <h1 class="report-title">Статистика сессии</h1>
+    
+    <div class="report-controls">
+      <label data-i18n="select_session">Select session</label>
+      <select id="sessionSelect" class="form-control"></select>
+    </div>
+
+        <div class="session-info-container">
+          <div id="sessionInfo" class="session-info"></div>
+          
+          <div class="date-filter-section">
+            <div class="date-filter-container">
+              <label class="date-filter-label">Фильтр по дате:</label>
+              <div class="date-filter-controls">
+                <input type="date" id="dateFrom" class="date-input" placeholder="От">
+                <span class="date-separator">—</span>
+                <input type="date" id="dateTo" class="date-input" placeholder="До">
+                <button id="btnClearDate" class="btn-clear-date" title="Очистить дату">×</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <div id="msg" class="message"></div>
+
+    <!-- Charts container -->
+    <div class="charts-container">
+      <div id="typeChart" class="chart-container"></div>
+      <div id="tagChart" class="chart-container"></div>
+    </div>
+
+    <div id="recordsTable" class="table-container"></div>
+    
+    <div class="pagination-container" id="paginationContainer" style="display: none;">
+      <div class="pagination-info">
+        <label class="pagination-label">Записей на странице:</label>
+        <select id="pageSize" class="pagination-select">
+          <option value="5">5</option>
+          <option value="10" selected>10</option>
+          <option value="20">20</option>
+          <option value="50">50</option>
+        </select>
+      </div>
+      
+      <div class="pagination-controls">
+        <button id="btnFirstPage" class="btn-pagination" title="Первая страница">«</button>
+        <button id="btnPrevPage" class="btn-pagination" title="Предыдущая">‹</button>
+        <span id="pageInfo" class="page-info">Страница 1 из 1</span>
+        <button id="btnNextPage" class="btn-pagination" title="Следующая">›</button>
+        <button id="btnLastPage" class="btn-pagination" title="Последняя страница">»</button>
+      </div>
+      
+      <div class="pagination-summary">
+        <span id="recordsInfo" class="records-info">Показано: 1-10 из 10</span>
+      </div>
+    </div>
+
+    <script type="module" src="../components/report/ReportApp.js"></script>
+  </body>
+</html>

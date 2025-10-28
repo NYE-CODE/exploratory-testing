@@ -1,0 +1,300 @@
+/* Popup specific styles */
+
+.popup-container {
+  width: 480px;
+  max-height: 700px;
+  overflow-y: auto;
+  padding: 16px 16px 24px 16px;
+  margin: 0;
+}
+
+.popup-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-lg);
+}
+
+.popup-title {
+  font-size: 18px;
+  font-weight: 600;
+  margin: 0;
+}
+
+.popup-menu {
+  position: relative;
+}
+
+.popup-menu-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  color: var(--text);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.popup-menu-btn:hover {
+  background: var(--accent);
+  color: white;
+}
+
+.popup-menu-dropdown {
+  position: absolute;
+  right: 0;
+  top: 36px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  min-width: 160px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4);
+  z-index: 10;
+  display: none;
+}
+
+.popup-menu-dropdown.show {
+  display: block;
+}
+
+.popup-menu-item {
+  width: 100%;
+  text-align: left;
+  padding: 8px 12px;
+  border: none;
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.popup-menu-item:hover {
+  background: var(--accent);
+  color: white;
+}
+
+/* Session card */
+.session-card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 8px;
+  margin-bottom: 16px;
+}
+
+.session-select-group {
+  margin-bottom: 8px;
+}
+
+.session-label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 6px;
+}
+
+.session-select-group select {
+  width: 100%;
+}
+
+.session-select-group select:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  background: var(--bg);
+}
+
+
+.session-status {
+  font-size: 13px;
+  font-weight: 500;
+  padding: 4px 0;
+  color: var(--muted);
+}
+
+.session-status.active {
+  color: var(--ok);
+  font-weight: 600;
+}
+
+.session-title {
+  font-size: 14px;
+  font-weight: 500;
+  margin: 0 0 4px 0;
+  color: var(--text);
+}
+
+.session-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+
+/* Form styles */
+.popup-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Form row for horizontal layout */
+.form-row {
+  display: flex !important;
+  gap: 12px !important;
+  align-items: flex-end !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+.form-group-small {
+  flex: 0 0 120px !important; /* Фиксированная ширина для типа записи */
+  margin-bottom: 0 !important;
+  width: 120px !important;
+  max-width: 120px !important;
+}
+
+.form-group-large {
+  flex: 1 !important; /* Занимает все оставшееся пространство */
+  margin-bottom: 0 !important;
+  min-width: 0 !important;
+}
+
+.form-group {
+  margin-bottom: 12px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+
+.form-control {
+  width: 100%;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+  color: var(--text);
+  font-size: 14px;
+  transition: all 0.2s ease;
+}
+
+.form-control:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(91, 156, 255, 0.1);
+}
+
+.form-control::placeholder {
+  color: var(--muted);
+}
+
+/* Dropzone */
+.dropzone {
+  border: 1px dashed var(--line);
+  border-radius: 8px;
+  padding: 12px;
+  background: var(--panel);
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+
+.dropzone:hover {
+  border-color: var(--accent);
+  background: rgba(91, 156, 255, 0.05);
+}
+
+.dropzone.dragover {
+  border-color: var(--accent);
+  background: rgba(91, 156, 255, 0.1);
+}
+
+.dropzone-text {
+  flex: 1;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+/* Previews grid */
+.previews-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-sm);
+}
+
+/* Tags */
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
+.tag {
+  display: inline-block;
+  padding: 4px 8px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  font-size: 11px;
+  color: var(--text);
+  background: var(--panel);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.tag:hover {
+  background: var(--accent);
+  color: white;
+  border-color: var(--accent);
+}
+
+.tag.selected {
+  background: var(--accent);
+  color: white;
+  border-color: var(--accent);
+}
+
+/* Actions */
+.actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 16px;
+}
+
+/* Message */
+.muted {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+/* Light theme adjustments */
+[data-theme="light"] .popup-menu-btn:hover {
+  background: var(--accent);
+  color: white;
+}
+
+[data-theme="light"] .dropzone:hover {
+  background: rgba(59, 130, 246, 0.05);
+}
+
+[data-theme="light"] .dropzone.dragover {
+  background: rgba(59, 130, 246, 0.1);
+}
+
+[data-theme="light"] .tag:hover {
+  background: var(--accent);
+  color: white;
+  border-color: var(--accent);
+}

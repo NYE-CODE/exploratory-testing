@@ -1,0 +1,90 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Exploratory Testing - Настройки</title>
+    <link rel="stylesheet" href="../styles/main.css">
+  </head>
+  <body class="options-container">
+    <h1 class="options-title">Настройки</h1>
+
+    <div class="form-section mb-lg">
+      <h3 class="form-section-title">Язык и тема</h3>
+      <p class="form-section-description">Настройте язык интерфейса и тему оформления</p>
+      
+      <div class="form-group mb-md">
+        <label id="lblLanguage" for="lang">Язык интерфейса</label>
+        <div id="langDrop" class="dropdown-container">
+          <select id="lang" class="form-control">
+            <option value="ru">Русский</option>
+            <option value="en">English</option>
+          </select>
+          <button id="btnApplyLang" class="btn">Применить</button>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label id="lblTheme" for="theme">Тема интерфейса</label>
+        <div id="themeDrop" class="dropdown-container">
+          <select id="theme" class="form-control">
+            <option value="dark">🌙 Темная</option>
+            <option value="light">☀️ Светлая</option>
+          </select>
+          <button id="btnApplyTheme" class="btn">Применить</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-section mb-lg">
+      <h3 class="form-section-title" data-i18n="form_settings_section">Настройки формы</h3>
+      <p class="form-section-description" data-i18n="form_settings_description">Настройте отображение полей в форме создания записи</p>
+      
+      <div class="form-group mb-md">
+        <div class="switch-container">
+          <label for="showUrlField" class="switch-label">
+            <input type="checkbox" id="showUrlField" class="switch-input" />
+            <span class="switch-slider"></span>
+          </label>
+        </div>
+        <p class="form-help" data-i18n="show_url_field_help">Включите, чтобы отображать поле URL в форме создания записи</p>
+      </div>
+    </div>
+
+    <div class="form-section mb-lg">
+      <h3 class="form-section-title">Теги по умолчанию</h3>
+      <p class="form-section-description">Управляйте тегами, которые будут доступны по умолчанию</p>
+      
+      <div id="tags" class="tags mb-md"></div>
+      <div class="tag-input-group">
+        <input id="newTag" type="text" placeholder="Новый тег" class="form-control" />
+        <button id="btnAddTag" class="btn">Добавить</button>
+      </div>
+      <div class="tag-actions">
+        <button id="btnRemoveSelected" class="btn">Удалить выбранные</button>
+      </div>
+    </div>
+
+      <div class="form-section mb-lg">
+        <h3 class="form-section-title">Рабочая папка</h3>
+        <p class="form-section-description">Выберите папку для хранения всех данных плагина (сессии, записи, изображения)</p>
+        
+        <div class="form-group mb-md">
+          <label for="userFolderPath">Путь к рабочей папке</label>
+          <div class="folder-input-group">
+            <input id="userFolderPath" type="text" class="form-control" readonly placeholder="Выберите папку для хранения данных" />
+            <button id="btnSelectFolder" class="btn btn-primary">Выбрать папку</button>
+          </div>
+          <small class="form-text">⚠️ <strong>Обязательно!</strong> Без выбора папки плагин не будет работать</small>
+          <div id="folderStatus" class="form-text" style="margin-top: 8px; font-weight: bold; color: var(--danger);">
+            ⚠️ Папка не выбрана! Выберите папку для работы с плагином.
+          </div>
+        </div>
+      </div>
+
+
+    <div id="msg" class="message mt-lg"></div>
+
+    <script type="module" src="../components/options/OptionsApp.js"></script>
+  </body>
+</html>

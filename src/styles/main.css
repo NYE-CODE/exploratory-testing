@@ -1,0 +1,262 @@
+/* Main stylesheet - imports all other styles */
+
+/* Base theme and variables */
+@import './themes/base.css';
+
+/* Shared components */
+@import './shared/buttons.css';
+@import './shared/forms.css';
+@import './shared/cards.css';
+@import './shared/navigation.css';
+@import './components/skeleton.css';
+@import './shared/toast.css';
+
+/* Component-specific styles */
+@import './components/popup.css';
+@import './components/options.css';
+@import './components/recent.css';
+@import './components/report.css';
+
+/* Modal styles */
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+.modal-updating {
+  animation: modalUpdate 0.2s ease-in-out;
+}
+
+@keyframes modalUpdate {
+  0% { opacity: 0.8; }
+  50% { opacity: 0.9; transform: scale(0.98); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+.modal-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 999;
+}
+
+.modal-content {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  max-width: 90vw;
+  max-height: 90vh;
+  overflow: hidden;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+  z-index: 1001;
+  position: relative;
+}
+
+.modal.small .modal-content {
+  width: 400px;
+}
+
+.modal.medium .modal-content {
+  width: 600px;
+}
+
+.modal.large .modal-content {
+  width: 800px;
+}
+
+.modal-header {
+  padding: 20px 24px 16px;
+  border-bottom: 1px solid var(--line);
+  background: var(--panel);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.modal-title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.modal-close {
+  background: none;
+  border: none;
+  font-size: 24px;
+  color: var(--muted);
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 4px;
+  transition: all 0.2s ease;
+}
+
+.modal-close:hover {
+  background: var(--danger);
+  color: white;
+}
+
+.modal-body {
+  padding: 24px;
+  max-height: 60vh;
+  overflow-y: auto;
+}
+
+.modal-footer {
+  padding: 16px 24px 20px;
+  border-top: 1px solid var(--line);
+  background: var(--panel);
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end;
+}
+
+/* Light theme modal adjustments */
+[data-theme="light"] .modal-backdrop {
+  background: rgba(0, 0, 0, 0.3);
+}
+
+[data-theme="light"] .modal-content {
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+}
+
+/* Storage settings */
+.folder-input-group {
+  display: flex;
+  gap: var(--space-sm);
+  align-items: center;
+}
+
+.folder-input-group input {
+  flex: 1;
+}
+
+.form-text {
+  font-size: 0.85em;
+  color: var(--text-muted);
+  margin-top: var(--space-xs);
+}
+
+.storage-stats {
+  background: var(--muted);
+  border-radius: var(--radius);
+  padding: var(--space-md);
+  margin-top: var(--space-md);
+}
+
+.storage-stats h4 {
+  margin: 0 0 var(--space-sm) 0;
+  color: var(--text);
+}
+
+.storage-info {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  margin-bottom: var(--space-sm);
+}
+
+.storage-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.storage-label {
+  font-weight: 500;
+  color: var(--text);
+}
+
+.storage-value {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.btn-sm {
+  padding: var(--space-xs) var(--space-sm);
+  font-size: 0.85em;
+}
+
+/* Alert messages */
+.alert {
+  padding: 16px 20px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  border: 1px solid;
+  line-height: 1.5;
+}
+
+.alert p {
+  margin: 0 0 8px 0;
+}
+
+.alert p:last-child {
+  margin-bottom: 0;
+}
+
+.alert strong {
+  font-weight: 600;
+}
+
+.alert a {
+  color: inherit;
+  text-decoration: underline;
+}
+
+.alert-warning {
+  background: rgba(255, 193, 7, 0.1);
+  border-color: rgba(255, 193, 7, 0.5);
+  color: #ff9800;
+}
+
+.alert-info {
+  background: rgba(33, 150, 243, 0.1);
+  border-color: rgba(33, 150, 243, 0.5);
+  color: #2196f3;
+}
+
+.alert-danger {
+  background: rgba(244, 67, 54, 0.1);
+  border-color: rgba(244, 67, 54, 0.5);
+  color: #f44336;
+}
+
+.alert-success {
+  background: rgba(76, 175, 80, 0.1);
+  border-color: rgba(76, 175, 80, 0.5);
+  color: #4caf50;
+}
+
+.alert .btn {
+  margin-top: 12px;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .modal {
+    padding: 10px;
+  }
+  
+  .modal-content {
+    width: 100% !important;
+    max-width: none;
+  }
+  
+  .modal-header,
+  .modal-body,
+  .modal-footer {
+    padding: 16px;
+  }
+}
