@@ -249,6 +249,12 @@ export class PopupApp {
         this.elements.sessionSelect.value = this.sessionService.currentSession.id;
       }
       
+      // Обновляем лейбл с учетом текущего языка
+      const sessionLabel = document.querySelector('label[for="sessionSelect"]');
+      if (sessionLabel) {
+        sessionLabel.textContent = this.languageService.translate('select_session');
+      }
+      
     } catch (error) {
       console.error('Error loading sessions list:', error);
       this.loadingService.hide('session-select');
@@ -724,6 +730,7 @@ export class PopupApp {
     const labels = document.querySelectorAll('label');
     labels.forEach(label => {
       const forAttr = label.getAttribute('for');
+      if (forAttr === 'sessionSelect') label.textContent = this.languageService.translate('select_session');
       if (forAttr === 'type') label.textContent = this.languageService.translate('label_type');
       if (forAttr === 'title') label.textContent = this.languageService.translate('label_title');
       if (forAttr === 'description') label.textContent = this.languageService.translate('label_description');
@@ -766,6 +773,19 @@ export class PopupApp {
         element.textContent = this.languageService.translate(key);
       }
     });
+
+    // Ensure session select label and placeholder reflect current language
+    const sessionLabel = document.querySelector('label[for="sessionSelect"]');
+    if (sessionLabel) {
+      sessionLabel.textContent = this.languageService.translate('select_session');
+    }
+    const sessionSelect = document.getElementById('sessionSelect');
+    if (sessionSelect) {
+      const firstOption = sessionSelect.querySelector('option[value=""]');
+      if (firstOption) {
+        firstOption.textContent = `-- ${this.languageService.translate('select_session')} --`;
+      }
+    }
   }
   
   

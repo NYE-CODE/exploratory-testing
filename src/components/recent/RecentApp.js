@@ -2211,9 +2211,11 @@ ${record.tags.length > 0 ? `Теги: ${record.tags.join(', ')}` : ''}
   }
   
   async deleteScreenshot(record, screenshotIndex) {
-    if (!confirm('Удалить этот скриншот?')) return;
+    // Убираем confirm диалог - удаляем сразу
     
     try {
+      // Сохраняем состояние режима редактирования
+      const wasInEditMode = this.isEditMode;
 
       
       // Получаем путь к скриншоту
@@ -2302,12 +2304,18 @@ ${record.tags.length > 0 ? `Теги: ${record.tags.join(', ')}` : ''}
         const modalContent = document.querySelector('.modal-content .record-detail');
         
         if (modalContent) {
-          // Обновляем только содержимое, не создаем новое модальное окно
-          const newContent = this.createRecordDetailContent(updatedRecord);
+          // Если мы были в режиме редактирования, обновляем с isEditMode = true
+          const newContent = this.createRecordDetailContent(updatedRecord, wasInEditMode);
           modalContent.outerHTML = newContent;
           
           // Переподключаем обработчики событий для скриншотов
           await this.setupScreenshotClickHandlers(updatedRecord);
+          
+          // Если были в режиме редактирования, восстанавливаем его
+          if (wasInEditMode) {
+            // Восстанавливаем режим редактирования
+            await this.enterEditMode(updatedRecord);
+          }
           
           // Если все скриншоты удалены, скрываем секцию
           if (!updatedRecord.screenshots || updatedRecord.screenshots.length === 0) {
