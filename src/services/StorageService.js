@@ -204,25 +204,9 @@ export class StorageService {
   }
 
   /**
-   * Получить путь для хранения сессии
+   * Получить статистику хранилища
    */
-  getSessionPath(sessionId) {
-    if (!this.isWorkFolderSelected()) {
-      throw new Error('Рабочая папка не выбрана. Перейдите в настройки и выберите папку.');
-    }
-    return `${this.workFolderPath}/sessions/${sessionId}`;
-  }
-
-  /**
-   * Получить корневую папку для всех данных
-   */
-  getWorkFolderPath() {
-    if (!this.isWorkFolderSelected()) {
-      throw new Error('Рабочая папка не выбрана. Перейдите в настройки и выберите папку.');
-    }
-    return this.workFolderPath;
-  }
-
+  
   /**
    * Сжать изображение
    */

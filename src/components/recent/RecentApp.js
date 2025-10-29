@@ -11,7 +11,6 @@ import { ToastService } from '../../services/ToastService.js';
 import { LoadingService } from '../../services/LoadingService.js';
 import { Button } from '../shared/Button.js';
 import { Modal } from '../shared/Modal.js';
-import { DateRangePicker } from '../shared/DateRangePicker.js';
 
 export class RecentApp {
   constructor() {
