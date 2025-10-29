@@ -2,7 +2,7 @@
 // Core session management, file IO, export/import ZIP (store-only)
 
 import { getRootDirectoryHandle, setRootDirectoryHandle, ensurePermission } from './src/utils/db.js';
-import { zipFiles, uint8ArrayToBase64 } from './src/utils/zip.js';
+import { zipFiles } from './src/utils/zip.js';
 import { StorageService } from './src/services/StorageService.js';
 
 
@@ -32,37 +32,7 @@ async function initializeDirectoryHandle() {
 // Initialize on startup
 initializeDirectoryHandle();
 
-// Utilities
-function getBrowserInfo() {
-  const ua = navigator.userAgent;
-  let chromeVersion = 'Chrome';
-  const match = ua.match(/Chrome\/([0-9.]+)/);
-  if (match) chromeVersion = `Chrome ${match[1]}`;
-  return chromeVersion;
-}
-
-function getOsInfo() {
-  return new Promise((resolve) => {
-    chrome.runtime.getPlatformInfo((info) => {
-      resolve(info.os);
-    });
-  });
-}
-
-function nowIso() {
-  return new Date().toISOString();
-}
-
-function generateSessionId() {
-  const d = new Date();
-  const pad = (n) => String(n).padStart(2, '0');
-  const id = `session_${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}_${pad(d.getHours())}-${pad(d.getMinutes())}`;
-  return id;
-}
-
-function generateRecordId() {
-  return `rec_${Math.random().toString(36).slice(2, 10)}`;
-}
+// (удалены неиспользуемые локальные утилиты)
 
 async function getActiveSessionMeta() {
   const { [STORAGE_KEYS.activeSessionId]: id, [STORAGE_KEYS.activeSessionTitle]: title } = await chrome.storage.local.get([STORAGE_KEYS.activeSessionId, STORAGE_KEYS.activeSessionTitle]);

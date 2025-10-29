@@ -30,11 +30,11 @@ export class ThemeService {
    * Set theme
    * @param {string} theme - Theme name
    */
-  setTheme(theme) {
+  async setTheme(theme) {
     if (Object.values(THEMES).includes(theme)) {
       this.currentTheme = theme;
       applyTheme(theme);
-      saveTheme(theme);
+      await saveTheme(theme);
       this.notifyListeners(theme);
     }
   }
@@ -43,9 +43,9 @@ export class ThemeService {
    * Toggle theme
    * @returns {string} New theme
    */
-  toggleTheme() {
+  async toggleTheme() {
     const newTheme = this.currentTheme === THEMES.DARK ? THEMES.LIGHT : THEMES.DARK;
-    this.setTheme(newTheme);
+    await this.setTheme(newTheme);
     return newTheme;
   }
   

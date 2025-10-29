@@ -33,9 +33,11 @@ export function getCurrentTheme() {
  * Load theme from storage
  * @returns {Promise<string>} Loaded theme
  */
+import { getStorageItem, setStorageItem } from './storage.js';
+
 export async function loadTheme() {
   try {
-    const settings = JSON.parse(localStorage.getItem('settings') || '{}');
+    const settings = await getStorageItem('settings', {});
     const savedTheme = settings.theme || DEFAULT_THEME;
     applyTheme(savedTheme);
     return savedTheme;
@@ -50,11 +52,11 @@ export async function loadTheme() {
  * Save theme to storage
  * @param {string} theme - Theme to save
  */
-export function saveTheme(theme) {
+export async function saveTheme(theme) {
   try {
-    const settings = JSON.parse(localStorage.getItem('settings') || '{}');
+    const settings = await getStorageItem('settings', {});
     settings.theme = theme;
-    localStorage.setItem('settings', JSON.stringify(settings));
+    await setStorageItem('settings', settings);
   } catch (error) {
     console.error('Error saving theme:', error);
   }
@@ -68,7 +70,8 @@ export function toggleTheme() {
   const current = getCurrentTheme();
   const newTheme = current === THEMES.DARK ? THEMES.LIGHT : THEMES.DARK;
   applyTheme(newTheme);
-  saveTheme(newTheme);
+  // fire and forget; persistence не блокирует UI
+  void saveTheme(newTheme);
   return newTheme;
 }
 
