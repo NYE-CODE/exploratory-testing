@@ -334,7 +334,7 @@
   color: #ffc107;
 }
 
-.record-title {
+.records-table .record-title {
   font-weight: 500;
   max-width: 200px;
   overflow: hidden;
